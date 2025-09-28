@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Bank</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+    header {
+      background: #004080;
+      color: white;
+      padding: 20px;
+    }
+    header img {
+      width: 60px;
+      vertical-align: middle;
+    }
+    header h1 {
+      display: inline;
+      margin-left: 10px;
+    }
+    #login, #dashboard, #transferBox {
+      margin-top: 50px;
+    }
+    .box {
+      background: white;
+      display: inline-block;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      text-align: left;
+      width: 90%;
+      max-width: 600px;
+    }
+    .hidden {
+      display: none;
+    }
+    button {
+      background: #004080;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover {
+      background: #0066cc;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px;
+      text-align: left;
+    }
+    th {
+      background: #004080;
+      color: white;
+    }
+    input {
+      width: 95%;
+      padding: 8px;
+      margin: 5px 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/5/59/Bank_icon.png" alt="Bank Logo">
+    <h1>My Bank</h1>
+  </header>
+
+  <!-- Login Page -->
+  <div id="login">
+    <div class="box">
+      <h2>Login</h2>
+      <label>Username:</label><br>
+      <input type="text" id="username"><br><br>
+      <label>Password:</label><br>
+      <input type="password" id="password"><br><br>
+      <button onclick="login()">Login</button>
+    </div>
+  </div>
+
+  <!-- Dashboard Page -->
+  <div id="dashboard" class="hidden">
+    <div class="box">
+      <h2>Account Overview</h2>
+      <p><b>Account Number:</b> 123456789</p>
+      <p><b>Account Name:</b> John Doe</p>
+      <p><b>Account Balance:</b> $12,500.00</p>
+
+      <h3>Transaction History</h3>
+      <table>
+        <tr><th>Date</th><th>Description</th><th>Amount</th></tr>
+        <tr><td>2025-09-01</td><td>Apple Gift Card</td><td>-$100</td></tr>
+        <tr><td>2025-09-03</td><td>Grocery</td><td>-$250</td></tr>
+        <tr><td>2025-09-05</td><td>Transfer to Pamela</td><td>-$500</td></tr>
+        <tr><td>2025-09-08</td><td>Transfer to Greg</td><td>-$750</td></tr>
+        <tr><td>2025-09-10</td><td>Transfer to Scott</td><td>-$400</td></tr>
+        <tr><td>2025-09-12</td><td>Bill Pay - Electricity</td><td>-$120</td></tr>
+        <tr><td>2025-09-13</td><td>Bill Pay - Gas</td><td>-$60</td></tr>
+        <tr><td>2025-09-15</td><td>Bill Pay - Netflix</td><td>-$20</td></tr>
+      </table>
+
+      <h3>Mortgage</h3>
+      <p><b>Total Mortgage:</b> $250,000</p>
+      <p><b>Monthly Payment:</b> $3,000</p>
+
+      <h3>Mastercard Credit Card</h3>
+      <p><b>Card Number:</b> **** **** **** 5678</p>
+      <p><b>Balance:</b> $2,300</p>
+
+      <button onclick="showTransfer()">Make Transfer</button>
+      <button onclick="logout()">Log Out</button>
+    </div>
+  </div>
+
+  <!-- Transfer Box -->
+  <div id="transferBox" class="hidden">
+    <div class="box">
+      <h2>Make a Transfer</h2>
+      <label>Receiver Account Number:</label><br>
+      <input type="text" id="receiver"><br>
+      <label>Amount:</label><br>
+      <input type="number" id="amount"><br>
+      <label>Enter Transfer Code:</label><br>
+      <input type="password" id="tcode"><br><br>
+      <button onclick="processTransfer()">Submit Transfer</button>
+      <button onclick="cancelTransfer()">Cancel</button>
+    </div>
+  </div>
+
+  <script>
+    // Login Function
+    function login() {
+      const user = document.getElementById("username").value;
+      const pass = document.getElementById("password").value;
+      if (user === "Blakeshelton" && pass === "dorothy123") {
+        document.getElementById("login").classList.add("hidden");
+        document.getElementById("dashboard").classList.remove("hidden");
+      } else {
+        alert("Invalid username or password!");
+      }
+    }
+
+    // Logout Function
+    function logout() {
+      document.getElementById("dashboard").classList.add("hidden");
+      document.getElementById("transferBox").classList.add("hidden");
+      document.getElementById("login").classList.remove("hidden");
+      document.getElementById("username").value = "";
+      document.getElementById("password").value = "";
+    }
+
+    // Show Transfer Form
+    function showTransfer() {
+      document.getElementById("dashboard").classList.add("hidden");
+      document.getElementById("transferBox").classList.remove("hidden");
+    }
+
+    // Cancel Transfer
+    function cancelTransfer() {
+      document.getElementById("transferBox").classList.add("hidden");
+      document.getElementById("dashboard").classList.remove("hidden");
+    }
+
+    // Process Transfer
+    function processTransfer() {
+      const receiver = document.getElementById("receiver").value;
+      const amount = document.getElementById("amount").value;
+      const code = document.getElementById("tcode").value;
+
+      // Example: correct code is 1234
+      if (code === "1234") {
+        alert("Transfer Successful!\nSent $" + amount + " to account " + receiver);
+        cancelTransfer();
+      } else {
+        alert("Invalid Transfer Code!");
+      }
+    }
+  </script>
+</body>
+</html>
